@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- si se abrió con http:// (sin candado), pasa a https:// antes de cargar nada -->
+    <script>
+      if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace("https:" + location.href.slice(5));
+    </script>
+    <title>Curso de verano 2027 · Firmá el petitorio · ReFADU</title>
+    <meta name="description" content="Vamos por el curso de verano de carrera. Firmá el petitorio y contanos qué materias necesitás." />
+    <meta name="theme-color" content="#FF6E23" />
+    <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png" />
+
+    <!-- Para compartir (WhatsApp, Instagram, X). Las redes no leen config.js: estos textos van acá. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ReFADU" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Vamos por el curso de verano de carrera" />
+    <meta property="og:description" content="Firmá el petitorio y contanos qué materias necesitás cursar." />
+    <meta property="og:url" content="https://refadu.com.ar/petitoriocursodeverano/" />
+    <meta property="og:image" content="https://refadu.com.ar/petitoriocursodeverano/assets/logos/apple-touch-icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Vamos por el curso de verano de carrera" />
+    <meta name="twitter:description" content="Firmá el petitorio y contanos qué materias necesitás cursar." />
+    <meta name="twitter:image" content="https://refadu.com.ar/petitoriocursodeverano/assets/logos/apple-touch-icon.png" />
+
+    <link rel="preload" href="assets/fuentes/ClimateCrisis.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <main class="hoja">
+      <header class="encabezado">
+        <img class="logo" src="assets/logos/refadu-horizontal-color.svg" alt="ReFADU" width="200" height="27" />
+        <p class="volanta" id="volanta"></p>
+        <h1 id="titulo"></h1>
+        <p class="contador" id="contador" hidden>
+          <span id="contador-antes">Ya firmaron</span>
+          <strong id="contador-numero">0</strong>
+          <span id="contador-despues">estudiantes</span>
+        </p>
+      </header>
+
+      <div class="texto" id="parrafos"></div>
+
+      <p class="aviso-prueba" id="modo-prueba" hidden>
+        <strong>Modo de prueba:</strong> no hay backend cargado en <code>config.js</code>. Se simula todo y no se guarda nada.
+      </p>
+
+      <!-- ------------------------------------------------ firma (todo en un solo formulario) -->
+      <section class="paso" id="paso-firma" aria-labelledby="paso-firma-titulo">
+        <h2 id="paso-firma-titulo" tabindex="-1">Firmá el petitorio</h2>
+        <form id="form-firma" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="nombre-error" />
+            <p class="error" id="nombre-error" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="apellido">Apellido</label>
+            <input id="apellido" name="apellido" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="apellido-error" />
+            <p class="error" id="apellido-error" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="dni">DNI</label>
+            <input id="dni" name="dni" type="text" inputmode="numeric" autocomplete="off" maxlength="12" required aria-describedby="dni-ayuda dni-error" />
+            <p class="ayuda" id="dni-ayuda">Solo números, con o sin puntos.</p>
+            <p class="error" id="dni-error" hidden></p>
+          </div>
+          <fieldset class="campo" aria-describedby="carrera-error">
+            <legend>¿De qué carrera sos?</legend>
+            <div class="opciones" id="carreras"></div>
+            <p class="error" id="carrera-error" hidden></p>
+          </fieldset>
+          <div class="campo">
+            <label for="materias">¿Qué materias necesitás cursar?</label>
+            <textarea id="materias" name="materias" rows="3" maxlength="300" required aria-describedby="materias-ayuda materias-error"></textarea>
+            <p class="ayuda" id="materias-ayuda">Escribí todas las que necesites, separadas por coma. Por ejemplo: Morfología 1, Historia 2.</p>
+            <p class="error" id="materias-error" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="25" required aria-describedby="telefono-ayuda telefono-error" />
+            <p class="ayuda" id="telefono-ayuda">Tu celular con código de área. Por ejemplo: 11 2345 6789.</p>
+            <p class="error" id="telefono-error" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="mail">Mail</label>
+            <input id="mail" name="mail" type="email" autocomplete="email" maxlength="254" required aria-describedby="mail-error" />
+            <p class="error" id="mail-error" hidden></p>
+          </div>
+          <div class="trampa" aria-hidden="true">
+            <label for="sitio">No completes este campo</label>
+            <input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <p class="aclaracion">
+            Usamos estos datos para relevar qué materias hacen falta en el curso de verano y para enviarte actualizaciones y
+            novedades.
+          </p>
+          <p class="error error-general" id="firma-error" role="alert" hidden></p>
+          <div class="acciones">
+            <button class="boton" type="submit">Firmar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ------------------------------------------------ final -->
+      <section class="paso paso-final" id="paso-final" aria-labelledby="paso-final-titulo" hidden>
+        <h2 id="paso-final-titulo" tabindex="-1">¡Listo! Gracias por firmar.</h2>
+        <p class="ya-firmo" id="ya-firmo" hidden>Este DNI ya había firmado: actualizamos tus datos.</p>
+        <div class="acciones">
+          <button class="boton" type="button" id="compartir">Compartir</button>
+        </div>
+        <p class="compartir-aviso" id="compartir-aviso" role="status"></p>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="petitorio.js"></script>
+  </body>
+</html>

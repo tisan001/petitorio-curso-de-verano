@@ -1,2 +1,4 @@
 /petitoriocbc/assets/*
   Cache-Control: public, max-age=604800
+/petitoriocursodeverano/assets/*
+  Cache-Control: public, max-age=604800
