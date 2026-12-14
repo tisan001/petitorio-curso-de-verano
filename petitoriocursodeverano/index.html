@@ -73,12 +73,26 @@
             <div class="opciones" id="carreras"></div>
             <p class="error" id="carrera-error" hidden></p>
           </fieldset>
+          <fieldset class="campo" aria-describedby="anio-error">
+            <legend>¿En qué año de la carrera estás?</legend>
+            <div class="opciones" id="anios"></div>
+            <p class="error" id="anio-error" hidden></p>
+          </fieldset>
           <div class="campo">
             <label for="materias">¿Qué materias necesitás cursar?</label>
             <textarea id="materias" name="materias" rows="3" maxlength="300" required aria-describedby="materias-ayuda materias-error"></textarea>
             <p class="ayuda" id="materias-ayuda">Escribí todas las que necesites, separadas por coma. Por ejemplo: Morfología 1, Historia 2.</p>
             <p class="error" id="materias-error" hidden></p>
           </div>
+          <fieldset class="campo" aria-describedby="recibe-error">
+            <legend>¿Te recibís si cursás esas materias en el curso de verano?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="recibe" value="Sí" /><span>Sí</span></label>
+              <label class="opcion"><input type="radio" name="recibe" value="No" /><span>No</span></label>
+              <label class="opcion"><input type="radio" name="recibe" value="No sé" /><span>No sé</span></label>
+            </div>
+            <p class="error" id="recibe-error" hidden></p>
+          </fieldset>
           <div class="campo">
             <label for="telefono">Teléfono</label>
             <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="25" required aria-describedby="telefono-ayuda telefono-error" />

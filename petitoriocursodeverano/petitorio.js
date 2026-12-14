@@ -130,6 +130,9 @@
     "Diseño de Imagen y Sonido",
     "Lic. en Planificación y Diseño del Paisaje",
   ];
+  const ANIOS = ["1.°", "2.°", "3.°", "4.°", "5.°", "6.°"];
+  $("anios").innerHTML = ANIOS.map((a) => `<label class="opcion"><input type="radio" name="anio" value="${a}" /><span>${a}</span></label>`).join("");
+
   $("carreras").innerHTML = CARRERAS.map((c) => `<label class="opcion"><input type="radio" name="carrera" value="${c}" /><span>${c}</span></label>`).join("");
 
   // ---------------------------------------------------------------- ayudas de formulario
@@ -184,6 +187,8 @@
   const form = $("form-firma");
   limpiarAlEditar(form);
   const fsCarrera = $("carreras").closest("fieldset");
+  const fsAnio = $("anios").closest("fieldset");
+  const fsRecibe = form.querySelector('[name="recibe"]').closest("fieldset");
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -192,6 +197,8 @@
     const dniCrudo = form.dni.value.trim();
     const dni = limpiarDni(dniCrudo);
     const carrera = form.carrera.value;
+    const anio = form.anio.value;
+    const recibe = form.recibe.value;
     const materias = limpiarTexto(form.materias.value);
     const telCrudo = form.telefono.value.trim();
     const telefono = normalizarTelefono(telCrudo);
@@ -205,7 +212,9 @@
         !dniCrudo ? "Escribí tu DNI." : !/^\d+$/.test(dni) ? "El DNI va solo con números (los puntos se pueden dejar)." : !dniValido(dni) ? "El DNI tiene que tener entre 7 y 9 números." : "",
       ),
       marcar(fsCarrera, "carrera-error", carrera ? "" : "Elegí tu carrera."),
+      marcar(fsAnio, "anio-error", anio ? "" : "Elegí en qué año estás."),
       marcar(form.materias, "materias-error", materias.length >= 2 ? "" : "Escribí qué materias necesitás cursar."),
+      marcar(fsRecibe, "recibe-error", recibe ? "" : "Elegí una opción."),
       marcar(
         form.telefono,
         "telefono-error",
@@ -220,13 +229,15 @@
     const boton = form.querySelector(".boton");
     ocupado(boton, true, "Firmar");
     try {
-      const r = await enviar("carrera", { nombre, apellido, dni, carrera, materias, telefono, mail, sitio: form.sitio.value, ms: Date.now() - cargada });
+      const r = await enviar("carrera", { nombre, apellido, dni, carrera, anio, materias, recibe, telefono, mail, sitio: form.sitio.value, ms: Date.now() - cargada });
       if (!r?.ok) {
         if (r?.error === "limite" || r?.error === "ocupado") return errorGeneral("firma-error", "Hay muchas firmas entrando a la vez. Esperá un minuto y probá de nuevo.");
         if (r?.error === "dni") return marcar(form.dni, "dni-error", "El DNI tiene que tener entre 7 y 9 números.") || form.dni.focus();
         if (r?.error === "nombre") return marcar(form.nombre, "nombre-error", "Revisá tu nombre.") || form.nombre.focus();
         if (r?.error === "apellido") return marcar(form.apellido, "apellido-error", "Revisá tu apellido.") || form.apellido.focus();
         if (r?.campo === "carrera") return marcar(fsCarrera, "carrera-error", "Elegí tu carrera.") || fsCarrera.querySelector("input").focus();
+        if (r?.campo === "anio") return marcar(fsAnio, "anio-error", "Elegí en qué año estás.") || fsAnio.querySelector("input").focus();
+        if (r?.campo === "recibe") return marcar(fsRecibe, "recibe-error", "Elegí una opción.") || fsRecibe.querySelector("input").focus();
         if (r?.campo === "materias") return marcar(form.materias, "materias-error", "Escribí qué materias necesitás cursar.") || form.materias.focus();
         if (r?.campo === "telefono") return marcar(form.telefono, "telefono-error", "Revisá el número de teléfono.") || form.telefono.focus();
         if (r?.campo === "mail") return marcar(form.mail, "mail-error", "Revisá el mail.") || form.mail.focus();
